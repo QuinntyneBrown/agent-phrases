@@ -1,0 +1,7 @@
+interface:
+  display_name: "Angular Hexagonal Architecture"
+  short_description: "Use Angular InjectionToken ports"
+  default_prompt: "Use $angular-hexagonal-architecture to decouple this Angular feature with InjectionToken ports and adapters."
+
+policy:
+  allow_implicit_invocation: true

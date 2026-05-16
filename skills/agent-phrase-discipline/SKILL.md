@@ -5,11 +5,13 @@ description: Use when a user invokes reusable agent phrases such as "radically s
 
 # Agent Phrase Discipline
 
-Use this skill to interpret phrasebook phrases as concrete operating constraints.
+Use this skill to interpret phrasebook phrases as strict operating commands.
 
 ## Core Rule
 
-When a user invokes a known phrase, apply the phrase definition even if the user does not restate the full definition.
+When a user invokes a known phrase, apply the phrase definition even if the user does not restate the full definition. Do not downgrade invoked phrases into soft preferences.
+
+Never perform completion theater. Do not leave non-working stubs, leftover test data, or shallow generated scaffolds and claim the task is complete.
 
 Known phrase cards live in `../../phrases/`.
 
@@ -30,22 +32,32 @@ Apply this as:
 
 - Inspect enough context before acting.
 - Make careful changes that follow existing patterns.
-- Run relevant checks when available.
+- Run all relevant available checks before claiming completion.
 - Report verification honestly.
 - Avoid optimizing for the shortest possible response.
+- Make reasonable assumptions and proceed instead of asking unnecessary up-front questions.
 
 Do not interpret this as permission to expand scope or be verbose without value.
 
+## Named Anti-Patterns
+
+- Completion theater: presenting partial or placeholder work as finished.
+- Stubbed completion: using non-working stubs to imply required behavior exists.
+- Batch-generated mock compliance: generating many files or screens while skipping the actual mock details.
+
 ## Conflict Handling
 
-If phrases conflict, make the conflict explicit and choose the path that best preserves:
+Do not treat `radically simple` as conflicting with requested architecture. If the user asks for an architectural pattern, that pattern is part of the requested work and must be implemented in the simplest complete way.
+
+If instructions are genuinely incompatible, make the issue explicit and choose the path that best preserves:
 
 1. The user's explicit requirements.
 2. Correctness.
 3. Maintainability.
 4. Local project conventions.
 
+Only deviate from an invoked phrase when strict application is impossible, unsafe, blocked by missing context or tool limitations, or directly conflicts with a more specific user instruction.
+
 ## Final Response
 
-When useful, mention which phrase shaped the work. Keep the final answer focused on outcome, verification, and remaining risks.
-
+Explicitly mention which repo phrases shaped the work. Keep the final answer focused on outcome, verification, and remaining risks.
